@@ -6,17 +6,6 @@
 <meta name="robots" content="noindex">
 <title>C++ Problem Walkthroughs</title>
 <style>
-/* Same tokens as the Study Hub: cream light by default, near-black dark via the shared switch. */
-:root{
-  --bg:#f7f3ea; --box:#fffdf8; --ink:#25221c; --muted:#7a7262; --line:#e6dfd0; --link:#2f5a94; --hover:#f3eee2; --code:#f3eee2;
-  --f-body:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --f-mono:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  color-scheme:light;
-}
-:root[data-theme="dark"]{
-  --bg:#0a0a0b; --box:#131315; --ink:#e8e8ea; --muted:#9a9aa0; --line:#26262a; --link:#8399ff; --hover:#1c1c20; --code:#0e0e10;
-  color-scheme:dark;
-}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:72px}
@@ -66,13 +55,14 @@ details>p:last-child,details>ul:last-child{margin-bottom:12px}
 .answer>summary{color:var(--link)}
 .totop{font-size:.85rem}
 </style>
-<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("studyhub-theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<link rel="stylesheet" href="skin.css">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("studyhub-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="./">Study Hub<small>← back</small></a>
 <nav aria-label="Sections"><a href="#start">C++ from zero</a><a href="#night1">Night 1</a><a href="#night2">Night 2</a><a href="#night3">Night 3</a><a href="#night4">Night 4</a></nav>
-<button type="button" class="theme" id="theme" aria-label="Switch to dark mode">☾ Dark</button>
+<button type="button" class="theme" id="theme" aria-label="Switch to dark mode">dark mode</button>
 </div></header>
 <main class="wrap">
 <section class="card intro"><div class="eyebrow">Susquehanna cram · C++</div><h1>C++ Problem Walkthroughs</h1><p>Every problem in your cram plan, explained from the start. Every solution here was compiled and tested against the problem's own examples.</p><ol><li>Read <b>In plain words</b> and solve the example by hand.</li><li>Give it 10 minutes on your own. Being stuck is normal.</li><li>Read <b>How to think about it</b> and the <b>Steps</b>, then try again.</li><li>Still stuck: read the code and its comments line by line, then close this page and <b>type it yourself</b>. Don't copy and paste.</li><li>Tomorrow, solve it again from a blank editor. That's when it sticks.</li></ol><p class="muted">Mini-test and mock problems hide their answers until you open them. Topic notes: <a href="https://docs.google.com/document/d/1_nRVJ1dK71LYTXUCe_5ykXXOBaxYqpc2tH_bFMoBIU8/edit" target="_blank" rel="noopener">cram notes</a>. Custom problem specs: <a href="https://docs.google.com/document/d/1pZgSwJA3AodOZ57NYbRauy0bEDhnIh9eFtk33iuPLOQ/edit" target="_blank" rel="noopener">practice tests</a>.</p></section>
@@ -892,10 +882,11 @@ public:
 };</code></pre><h4>How fast</h4><p>Time O(n²), space O(n).</p><h4>Watch out</h4><ul><li>Follow-up for O(n log n): keep a vector <b>tails</b>; for each x, lower_bound it in tails and replace that element (or push_back if x is bigger than all). The answer is tails.size().</li></ul></details></article>
 <p class="totop"><a href="#">Back to top</a></p>
 </main>
+<p class="status credit">background: <a href="https://www.newgrounds.com/art/view/onurhanng/frutiger-aero-night" target="_blank" rel="noopener">frutiger aero night</a> by onurhanng</p>
 <script>
 (function(){
   var b=document.getElementById("theme"), r=document.documentElement;
-  function paint(){var d=r.getAttribute("data-theme")==="dark";b.textContent=d?"☀ Light":"☾ Dark";b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");}
+  function paint(){var d=r.getAttribute("data-theme")==="dark";b.textContent=d?"light mode":"dark mode";b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");}
   b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("studyhub-theme",n)}catch(e){}paint();});
   paint();
 })();

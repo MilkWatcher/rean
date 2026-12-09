@@ -1,0 +1,58 @@
+/* sojumilk.ie look (MilkWatcher/portfolio), shared by the study hub pages. Loaded after each page's own <style>. */
+:root{
+  --bg:#e8f2f8; --box:rgba(255,255,255,.85); --ink:#000; --muted:#4a6f86; --line:#5d9ac0;
+  --link:#1565c0; --visited:#0d3f7a; --hover:#cfe6f3; --sub:#f0f7fb; --code:#f0f7fb;
+  --label:#1b6fa8; --accent:#1b6fa8; --on-bg:#1f4d6b;
+  --top:linear-gradient(#4fa3d4,#1f6fa6); --bar:linear-gradient(#6fb6de,#2f86bd); --edge:#0d4f80;
+  --photo:url(https://sojumilk.ie/photos/background3.webp) center/cover;
+  --f-body:Verdana, Tahoma, sans-serif;
+  --f-mono:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#000; --box:#111; --ink:#ddd; --muted:#999; --line:#444;
+  --link:#6699ff; --visited:#9999ff; --hover:#333; --sub:#1a1a1a; --code:#1a1a1a;
+  --label:#ff4444; --accent:#cc0000; --on-bg:#aaa;
+  --top:#000; --bar:#222; --edge:#cc0000;
+  --photo:radial-gradient(ellipse at center,rgba(0,0,0,0) 35%,rgba(0,0,0,.9) 100%),linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url(https://sojumilk.ie/photos/background2.webp) center/cover;
+  color-scheme:dark;
+}
+
+body{font:13px/1.45 var(--f-body);padding:20px max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
+@media (max-width:760px){body{padding:10px 10px 0}}
+/* photo on a fixed layer: background-attachment: fixed breaks on iPhones */
+body::before{content:"";position:fixed;inset:0;height:auto;z-index:-1;pointer-events:none;background:var(--photo)}
+a:visited{color:var(--visited)}
+.wrap{padding-left:0;padding-right:0}
+
+/* top bar */
+.top{background:none;border:0}
+.top .wrap{background:var(--top);color:#fff;border:1px solid var(--line);border-bottom:3px solid var(--edge);padding:8px 12px;align-items:center}
+.top .brand,.top a,.top a:visited{color:#fff}
+.brand{font-weight:bold;font-size:1.1rem;text-transform:lowercase}
+.brand small{color:rgba(255,255,255,.8)}
+.top nav a{text-decoration:underline;text-transform:lowercase;border-bottom:0}
+.top nav a:hover{color:#fff;text-decoration:none}
+.top nav a[aria-current="page"]{font-weight:bold;text-decoration:none}
+.theme,.theme:hover{all:revert;font:11px var(--f-body);padding:1px 6px;cursor:pointer}
+
+/* boxes: square, the first label becomes the portfolio's gradient header strip */
+.card{background:var(--box);border:1px solid var(--line);border-radius:0;padding:10px;box-shadow:none}
+.card h1,.card h2,.card h3{color:var(--label)}
+.card > .eyebrow,.month > h3,main > h2{margin:-10px -10px 10px;padding:4px 8px;background:var(--bar);color:#fff;font:bold .9rem/1.4 var(--f-body);letter-spacing:0;text-transform:lowercase;border-bottom:2px solid var(--edge)}
+main > h2{margin:12px 0 0;border:1px solid var(--line);border-bottom:2px solid var(--edge)}
+main > .jump{background:var(--box);border:1px solid var(--line);padding:6px 8px}
+
+th,td{border:1px solid var(--line);padding:6px 8px}
+th{background:var(--sub);font:bold 13px var(--f-body);color:var(--ink);text-transform:none;letter-spacing:0}
+.btn{background:var(--sub);border-radius:0}
+details,pre,code{border-radius:0}
+.bar{height:6px;border-radius:0;border:1px solid var(--line);background:var(--sub)}
+.bar i{background:var(--accent);opacity:1}
+.tick input{accent-color:var(--accent)}
+
+/* text that sits straight on the photo */
+.legend,.status{color:var(--on-bg)}
+.status{text-align:center}
+.credit{display:none}
+:root[data-theme="dark"] .credit{display:block}

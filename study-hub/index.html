@@ -7,17 +7,6 @@
 <style>img{max-width:100%}</style>
 <title>Reanielle's Study Hub</title>
 <style>
-/* Layout: same tabs and columns; every block sits in a plain cream container on a warm paper ground. Light only. */
-:root{
-  --bg:#f7f3ea; --box:#fffdf8; --ink:#25221c; --muted:#7a7262; --line:#e6dfd0; --link:#2f5a94; --hover:#f3eee2;
-  --f-body:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --f-mono:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  color-scheme:light;
-}
-:root[data-theme="dark"]{
-  --bg:#0a0a0b; --box:#131315; --ink:#e8e8ea; --muted:#9a9aa0; --line:#26262a; --link:#8399ff; --hover:#1c1c20;
-  color-scheme:dark;
-}
 body,.top,.card,.btn,.day{transition:background-color .2s ease,border-color .2s ease,color .2s ease}
 @media (prefers-reduced-motion:reduce){body,.top,.card,.btn,.day{transition:none}}
 
@@ -141,7 +130,8 @@ summary .cnt{margin-left:auto;font:400 .78rem var(--f-mono);color:var(--muted)}
 .status{font:400 .75rem/1.4 var(--f-mono);color:var(--muted)}
 footer .wrap{padding-block:0 32px}
 </style>
-<script>try{if(localStorage.getItem("studyhub-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");else document.documentElement.setAttribute("data-theme","light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<link rel="stylesheet" href="skin.css">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("studyhub-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 </head>
 <body>
 <header class="top">
@@ -154,7 +144,7 @@ footer .wrap{padding-block:0 32px}
       <a href="#plan" data-v="plan">Plans &amp; checklists</a>
       <a href="#docs" data-v="docs">Documents</a>
     </nav>
-    <button type="button" class="theme" id="theme" aria-label="Switch to dark mode">☾ Dark</button>
+    <button type="button" class="theme" id="theme" aria-label="Switch to dark mode">dark mode</button>
     </div>
   </div>
 </header>
@@ -190,7 +180,7 @@ footer .wrap{padding-block:0 32px}
   <section class="view" id="v-docs" aria-label="Documents" hidden></section>
 </main>
 
-<footer><div class="wrap"><p class="status" id="status">Loading your ticks…</p></div></footer>
+<footer><div class="wrap"><p class="status" id="status">Loading your ticks…</p><p class="status credit">background: <a href="https://www.newgrounds.com/art/view/onurhanng/frutiger-aero-night" target="_blank" rel="noopener">frutiger aero night</a> by onurhanng</p></div></footer>
 
 <script>
 (function(){
@@ -601,7 +591,7 @@ setStatus("Ticks are saved on this device.");
 const themeBtn = document.getElementById("theme");
 function paintTheme(){
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  themeBtn.textContent = dark ? "☀ Light" : "☾ Dark";
+  themeBtn.textContent = dark ? "light mode" : "dark mode";
   themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
 }
 themeBtn.addEventListener("click", () => {
