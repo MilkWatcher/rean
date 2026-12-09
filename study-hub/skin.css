@@ -39,7 +39,7 @@ a:visited{color:var(--visited)}
 /* boxes: square, the first label becomes the portfolio's gradient header strip */
 .card{background:var(--box);border:1px solid var(--line);border-radius:0;padding:10px;box-shadow:none}
 .card h1,.card h2,.card h3{color:var(--label)}
-.card > .eyebrow,.month > h3,main > h2{margin:-10px -10px 10px;padding:4px 8px;background:var(--bar);color:#fff;font:bold .9rem/1.4 var(--f-body);letter-spacing:0;text-transform:lowercase;border-bottom:2px solid var(--edge)}
+.card > .eyebrow,main > h2{margin:-10px -10px 10px;padding:4px 8px;background:var(--bar);color:#fff;font:bold .9rem/1.4 var(--f-body);letter-spacing:0;text-transform:lowercase;border-bottom:2px solid var(--edge)}
 main > h2{margin:12px 0 0;border:1px solid var(--line);border-bottom:2px solid var(--edge)}
 main > .jump{background:var(--box);border:1px solid var(--line);padding:6px 8px}
 
@@ -52,7 +52,7 @@ details,pre,code{border-radius:0}
 .tick input{accent-color:var(--accent)}
 
 /* text that sits straight on the photo */
-.legend,.status{color:var(--on-bg)}
+.status{color:var(--on-bg)}
 .status{text-align:center}
 .credit{display:none}
 :root[data-theme="dark"] .credit{display:block}
